@@ -48,14 +48,3 @@ Root-dependent features (real-time monitor, persistent settings) will prompt for
 - `persist.vendor.*` persistent properties may be blocked by SELinux on some devices — the UI reports each item's status; success rate is highest with Magisk installed.
 - This module only modifies local device behavior and does not upload any data.
 
----
-
-## Changelog
-
-### 6.0
-
-- Added free trial mode: access all features directly (unauthorized mode, resets daily)
-- Added "Restart Scope" button in the top-right corner of each page: one-tap restart of Security Services after changing settings
-- Added custom health display: override the health percentage on the charging protection page (leave blank to keep original)
-- Added "Override limit percentage" toggle: disable to restore the official stock threshold logic
-- Home screen connection status now refreshes in real time, no waiting required
