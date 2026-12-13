@@ -2,9 +2,9 @@
 
 过夜充电卡在 80%？一键清理总杀后台？游戏侧栏还在推攻略和加速服务？MeowPower 是小米和 Redmi 澎湃 OS 的 LSPosed 模块，让你自定充电上限、保留后台、隐藏推广，还能一键复制实时充电读数。
 
-- 包名：`io.github.yuhj319.meowpower`，当前源码版本 22.8
+- 包名：`io.github.yuhj319.meowpower`
 - 适用：小米 / Redmi 澎湃 OS、支持 libxposed API 102 的 LSPosed
-- [下载已公开发布的 APK](https://github.com/Xposed-Modules-Repo/io.github.yuhj319.meowpower/releases) · [作者 yuhj319](https://github.com/yuhj319)
+- [下载已公开发布的 APK](https://github.com/Xposed-Modules-Repo/io.github.yuhj319.meowpower/releases) 
 
 ---
 
@@ -77,48 +77,11 @@
 
 实时充电监控、持久化和应用内「重启作用域」需要 root 授权。
 
-**从源码构建**
-
-需要 JDK 21，以及安装了 `platforms/android-37` 和 `build-tools/37.0.0` 的 Android SDK。在项目根目录的 `local.properties` 中配置 `sdk.dir`。
-
-```bash
-./gradlew assembleDebug
-./gradlew assembleRelease
-```
-
-APK 输出到 `app/build/outputs/apk/`，按构建类型分目录。Release 启用 R8，有 `keystore.properties` 时使用其中配置的签名，否则使用 Debug 签名。
 
 ---
 
 ## 注意
 
-- 安全中心 13.5.3 和 13.5.8 是历史适配版本。隐私与内容功能的静态验证样本为安全中心 13.6.5 和系统服务组件 9.12.12。开关是否生效取决于机型、ROM 和组件版本。
 - 快充、旁路充电和游戏画质受硬件能力限制。
 - 如果持久化有部分条目写入失败，可在应用内查看结果。写入权限取决于设备和 SELinux 策略。
 - 如果个别开关在更新系统组件后失效，可记录机型、ROM、组件版本和对应开关，并查看 LSPosed 日志中的 `MeowPower` 条目。模块会在后台尝试按语义指纹重新定位 Hook。
-
----
-
-## 更新日志
-
-### 22.8
-
-- 重试调试构建验证。
-
-### 22.7
-
-- 付款支持页移除未付款的确认步骤提示。
-
-### 22.6
-
-- 修复支持页点击语言选项时无法弹出选择菜单的问题。
-
-### 22.5
-
-- 新增复制充电读数，首页可复制当前采样及采样时间。
-
-### 22.4
-
-- 新增充电监控刷新间隔，在设置中可选择 2、5、10 或 30 秒。
-
-[查看完整更新日志](CHANGELOG.md)
