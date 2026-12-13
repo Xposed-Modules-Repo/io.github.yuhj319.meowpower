@@ -1,50 +1,124 @@
-# MeowPower 喵力全开 — Xiaomi HyperOS / Redmi Security Center LSPosed Module
+# MeowPower 喵力全开 — 小米澎湃 HyperOS 红米 Redmi 安全中心优化 LSPosed 模块
 
-Xiaomi's Security Center plays it safe: overnight charging caps at 80%, battery saver locks 60 Hz, one-tap cleanup kills background apps… This LSPosed module puts 20+ toggles in your hands — enable or block whatever you want, changes take effect immediately. Works on all Xiaomi / Redmi devices running HyperOS with the built-in Security Center (`com.miui.securitycenter`).
+过夜充电卡在 80%？一键清理总杀后台？游戏侧栏还在推攻略和加速服务？MeowPower 是小米和 Redmi 澎湃 OS 的 LSPosed 模块，让你自定充电上限、保留后台、隐藏推广，还能一键复制实时充电读数。
 
-- Package: `io.github.yuhj319.meowpower`, current version 7.2
-- Requires: Security Services (Xiaomi/Redmi), Android 16/17, LSPosed (libxposed API 102)
-
----
-
-## What You Can Control
-
-**Charging Protection**
-- Night charging protection (stop the overnight 80% cap), master protection toggle, limit percentage (50–100)
-- Pogo dock protection, wireless silent charging, fast charge (don't touch / force on / force off), bypass charging, battery health spoofing
-- Custom health display: override the health percentage shown on the charging protection page (leave blank to keep original; tap OK to save and auto-restart Security Services)
-
-**Performance & Power**
-- Block power mode switching, ultra battery saver, battery saver frequency/brightness throttling, thermal throttling
-
-**System & Background**
-- Remove AppOps private restrictions, prevent one-tap cleanup from killing background apps, force-allow autostart
-
-**Network & Installation**
-- Remove network / background network / data-cap cutoff / hotspot data restrictions, bypass app install signature verification
-
-**Other (requires root)**
-- Real-time monitor: battery level, current, power, temperature, etc., auto-refreshes every 2 seconds
-- Persistent settings: write "disable protection" into system properties and Settings — stays effective even after disabling or uninstalling the module; auto-backup before applying, one-tap restore
-
-The defaults that take effect right after install are night-charge double-block + unrestricted general protection. Enable the rest as needed — it's recommended to start with just "Block protection entry" and observe for a few days before adding more.
+- 包名：`io.github.yuhj319.meowpower`，当前源码版本 22.8
+- 适用：小米 / Redmi 澎湃 OS、支持 libxposed API 102 的 LSPosed
+- [下载已公开发布的 APK](https://github.com/Xposed-Modules-Repo/io.github.yuhj319.meowpower/releases) · [作者 yuhj319](https://github.com/yuhj319)
 
 ---
 
-## How to Use
+## 能调什么
 
-1. Install the APK.
-2. In LSPosed, enable "MeowPower" and select **Security Services** (`com.miui.securitycenter`) as the scope.
-3. Restart the Security Services process (or reboot the phone). After changing settings you can also tap "Restart Scope" in the top-right corner of each page.
-4. Open the module and enable features as needed.
+在「功能 → 安全服务」中打开对应分类。每项开关旁的「详情」说明它会改变哪项系统行为。
 
-Root-dependent features (real-time monitor, persistent settings) will prompt for su authorization on first use.
+**充电保护**
+
+- **夜间充电**可分别拦截夜间充电保护的启动和状态写入，避免该策略把电量停在 80%。
+- **通用保护与上限**可拦截通用保护的触发和写入。保留通用保护并开启「改写限制百分比」时，可将阈值设为 50%–100%。关闭阈值改写可恢复官方阈值。
+- **快充、底座和无线充电**可让快充维持系统行为、强制开启或强制关闭。另有 pogo 触点底座保护与无线静音充电开关。
+- **旁路充电**可维持系统行为、阻止自动开启或阻止自动停止，取决于设备是否具备旁路能力。
+- **电池健康度**可改写系统读取的健康等级，或单独改写充电保护页面显示的百分比。显示值可留空恢复读取系统数据。
+
+**性能与电源**
+
+- **常规省电**可分别阻止省电模式降低刷新率或亮度、缩短息屏时间、关闭息屏显示、停用 5G 或同步。Wi-Fi 天线、震动、唤醒手势和散热风扇也有独立选项。
+- **超级省电**可调整停用应用、冻结自启动、清零动画、限制通知栏及降低触控等策略。
+- **性能与温控**可拦截部分电源模式切换、高温评估和温控降频策略。可调范围取决于 ROM 与机型。
+
+**游戏与画质**
+
+- **游戏策略**支持指定性能档、保持游戏加速开启、阻止退出时复位配置，以及切到后台时保留加速策略。游戏网络加速、限速计时、动态性能和游戏慢充可分别配置。
+- **画质**提供插帧、超分和画质能力判定开关。插帧与超分可以分别开启，实际效果取决于设备与游戏。
+- **游戏工具箱**可扩大侧边栏的可用应用范围、控制侧边栏显隐，并让工具箱使用侧边栏入口。支持原生小窗的设备可以调整全局侧边栏的 ROM 版本门槛。
+
+**系统与后台**
+
+- **进程与清理**可分别拦截一键清理杀后台、强行停止、按 PID 杀进程和移除最近任务，并启用已锁定应用的保护。
+- **自启动与权限**提供自启动、后台拉起、链式启动及部分 MIUI AppOps 策略。设置里的「彻底不 Hook 自启动与权限放行」在新配置中默认开启，开启时相关 Hook 跳过注册。已有配置沿用保存的选择。
+
+**网络与安全**
+
+- **联网策略**覆盖 Wi-Fi、移动数据、后台联网、流量超限停网和热点流量。还可以调节临时联网规则、漫游联网默认行为和云控断网策略。
+- **安装与防护**提供安装器进程保护，以及安装检查、防窥触发、应用锁和最近任务缩略图等行为设置。还可阻止安全扫描自动关闭 ADB。
+
+**隐私与内容**
+
+- **统计和诊断**可关闭安全服务的 OneTrack、旧版 Analytics、OneTrack 崩溃采集和超级省电诊断上报。
+- **广告和推荐**可隐藏安全中心的标准广告卡片，关闭首页和手机管家的云推荐请求，并关闭流量助手、扫描结果、应用管理、急救箱和性能优化结果中的相关广告入口。
+- **侧边栏推广**可隐藏游戏内的迅游领取、攻略站及同类推广入口和气泡。
+
+**系统服务组件**
+
+在「功能 → 系统服务组件」中调整以下选项。
+
+- **超级省电**可将自选应用上限设为 6–60 个，并控制候选应用列表是否包含系统应用与分身，以及是否应用极寒白名单。
+- **游戏与 GPU 调谐**可开放 GPU 调谐选项、调整游戏白名单，并选择系统默认、省电、均衡或高画质预设。另有 UPQ2 超分和游戏 HDR 开关。
+- **触控与振感增强**可开放高级触控设置，在默认、灵敏、超级灵敏和极致跟手四档间选择，并启用 4D 游戏振感选项。
+- **变声与网络加速**提供游戏变声器的可用性设置和游戏专网加速开关。**系统注入与辅助**提供输入模拟相关设置和儿童空间的可用性设置。
+- **隐私与内容**可关闭 OneTrack 统计与崩溃采集、游戏网页统计、游戏加速资讯推荐和 LinkBoost 游戏专网诊断上传。
+
+**首页与设置**
+
+- **实时读数（需 root）**显示电量、充电状态、电流、功率、电压、温度和电池健康状态。采样成功后可复制读数与采样时间。刷新间隔可选 2、5、10 或 30 秒，默认 2 秒。
+- **语言**支持简体中文、English 和日本語，可手动切换或跟随系统。系统语言列表中没有可用译文时使用英语。
+- **配置备份与恢复**支持导出开关配置为 JSON，也可从文件导入，便于重装或换机后恢复。
+- **调试日志**可记录 Hook 拦截详情，在 LSPosed 日志中按 `MeowPower` 查找。
+- 持久化会把支持的选项写入系统属性和 Android Settings，应用前会备份原值。改动可能在停用或卸载后继续生效。如需撤销，先在应用内还原，再停用或卸载模块。
 
 ---
 
-## Notes
+## 怎么用
 
-- "Force enable" fast charging won't work on hardware that doesn't support it; bypass charging only blocks auto on/off, it doesn't force-enable.
-- `persist.vendor.*` persistent properties may be blocked by SELinux on some devices — the UI reports each item's status; success rate is highest with Magisk installed.
-- This module only modifies local device behavior and does not upload any data.
+1. 安装 APK。
+2. 在 LSPosed 中启用「喵力全开」，确认固定作用域包含安全服务（`com.miui.securitycenter`）和系统服务组件（`com.miui.securityadd`）。
+3. 重启目标进程或重启手机。也可使用应用内的「重启作用域」按钮。
+4. 打开模块，在首页确认 LSPosed 已连接，再进入「功能」按需调整开关。首次进入时也可在支持页切换语言。
 
+实时充电监控、持久化和应用内「重启作用域」需要 root 授权。
+
+**从源码构建**
+
+需要 JDK 21，以及安装了 `platforms/android-37` 和 `build-tools/37.0.0` 的 Android SDK。在项目根目录的 `local.properties` 中配置 `sdk.dir`。
+
+```bash
+./gradlew assembleDebug
+./gradlew assembleRelease
+```
+
+APK 输出到 `app/build/outputs/apk/`，按构建类型分目录。Release 启用 R8，有 `keystore.properties` 时使用其中配置的签名，否则使用 Debug 签名。
+
+---
+
+## 注意
+
+- 安全中心 13.5.3 和 13.5.8 是历史适配版本。隐私与内容功能的静态验证样本为安全中心 13.6.5 和系统服务组件 9.12.12。开关是否生效取决于机型、ROM 和组件版本。
+- 快充、旁路充电和游戏画质受硬件能力限制。
+- 如果持久化有部分条目写入失败，可在应用内查看结果。写入权限取决于设备和 SELinux 策略。
+- 如果个别开关在更新系统组件后失效，可记录机型、ROM、组件版本和对应开关，并查看 LSPosed 日志中的 `MeowPower` 条目。模块会在后台尝试按语义指纹重新定位 Hook。
+
+---
+
+## 更新日志
+
+### 22.8
+
+- 重试调试构建验证。
+
+### 22.7
+
+- 付款支持页移除未付款的确认步骤提示。
+
+### 22.6
+
+- 修复支持页点击语言选项时无法弹出选择菜单的问题。
+
+### 22.5
+
+- 新增复制充电读数，首页可复制当前采样及采样时间。
+
+### 22.4
+
+- 新增充电监控刷新间隔，在设置中可选择 2、5、10 或 30 秒。
+
+[查看完整更新日志](CHANGELOG.md)
