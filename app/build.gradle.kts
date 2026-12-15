@@ -19,6 +19,7 @@ kotlin {
         // AGP 9.4 自带的 Kotlin 编译器是 2.2.x，而 Miuix 用 2.4.x 编译，
         // 其 metadata 版本偏高。跳过版本校验让 2.2 编译器仍能读取。
         freeCompilerArgs.add("-Xskip-metadata-version-check")
+        jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_21)
     }
 }
 
