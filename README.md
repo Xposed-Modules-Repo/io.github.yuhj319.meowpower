@@ -1,4 +1,4 @@
-# MeowPower 喵力全开 — 小米澎湃 HyperOS 红米 Redmi 安全中心优化 LSPosed 模块
+# 喵力全开 — 小米澎湃 HyperOS 红米 Redmi 安全中心优化 LSPosed 模块 MeowPower 兼容西米露
 
 过夜充电卡在 80%？一键清理总杀后台？游戏侧栏还在推攻略和加速服务？MeowPower 是小米和 Redmi 澎湃 OS 的 LSPosed 模块，让你自定充电上限、保留后台、隐藏推广，还能一键复制实时充电读数。
 
