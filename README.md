@@ -4,7 +4,6 @@
 
 - 包名：`io.github.yuhj319.meowpower`
 - 适用：小米 / Redmi 澎湃 OS、支持 libxposed API 102 的 LSPosed
-- [下载已公开发布的 APK](https://github.com/Xposed-Modules-Repo/io.github.yuhj319.meowpower/releases) 
 
 ---
 
