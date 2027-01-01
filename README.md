@@ -23,7 +23,7 @@
 | **适用系统** | 小米 / Redmi 澎湃 OS（HyperOS） |
 | **LSPosed 要求** | 支持 `libxposed API 102` 的 LSPosed |
 | **固定作用域** | `com.miui.securitycenter`（安全服务）<br>`com.miui.securityadd`（系统服务组件） |
-| **界面语言** | 简体中文、English、日本語 |
+| **界面语言** | 简体中文、English、日本語<br>**注意：应用内多语言切换在当前公开发行版中暂未上线。**当前 `15.8` 如需英语界面，可在 [Releases](https://github.com/Xposed-Modules-Repo/io.github.yuhj319.meowpower/releases/tag/1000008-15.8) 下载独立英语版 `MeowPower-15.8-en.apk`。 |
 | **Root 权限** | 实时充电监控、持久化以及应用内「重启作用域」需要 Root 授权 |
 
 ---
@@ -98,7 +98,7 @@
 
 ### 设置与配置管理
 
-- **语言**：支持简体中文、English 和日本語，可手动切换或跟随系统。如果系统语言列表中没有提供译文的语言，则使用英语。
+- **语言**：支持简体中文、English 和日本語，可手动切换或跟随系统。如果系统语言列表中没有提供译文的语言，则使用英语。 **注意：应用内多语言切换在当前公开发行版中暂未上线。**当前 `15.8` 如需英语界面，可在 [Releases](https://github.com/Xposed-Modules-Repo/io.github.yuhj319.meowpower/releases/tag/1000008-15.8) 下载独立英语版 `MeowPower-15.8-en.apk`。
 - **配置备份与恢复**：支持将开关配置导出为 JSON，也可从文件导入，便于重装或换机后恢复。
 - **调试日志**：可记录 Hook 拦截详情，在 LSPosed 日志中搜索 `MeowPower` 即可查看。
 - **持久化**：将支持的选项写入系统属性和 Android Settings，应用前会备份原值。
@@ -115,7 +115,7 @@
    - 安全服务（`com.miui.securitycenter`）
    - 系统服务组件（`com.miui.securityadd`）
 3. 重启目标进程或重启手机。也可使用应用内的「**重启作用域**」按钮。
-4. 打开模块，在首页确认 LSPosed 已连接，再进入「**功能**」按需调整开关。首次进入时，也可在支持页切换语言。
+4. 打开模块，在首页确认 LSPosed 已连接，再进入「**功能**」按需调整开关。首次进入时，也可在支持页切换语言。 **注意：应用内多语言切换在当前公开发行版中暂未上线。**当前 `15.8` 如需英语界面，可在 [Releases](https://github.com/Xposed-Modules-Repo/io.github.yuhj319.meowpower/releases/tag/1000008-15.8) 下载独立英语版 `MeowPower-15.8-en.apk`。
 
 > [!NOTE]
 > 实时充电监控、持久化和应用内「重启作用域」需要 Root 授权。

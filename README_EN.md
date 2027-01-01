@@ -22,7 +22,7 @@ Does overnight charging always stop at 80%? Does one-tap cleanup keep killing yo
 | **Supported systems** | Xiaomi / Redmi HyperOS |
 | **LSPosed requirement** | LSPosed with support for `libxposed API 102` |
 | **Fixed scope** | `com.miui.securitycenter` (Security service)<br>`com.miui.securityadd` (System service components, SecurityAdd) |
-| **Interface languages** | 简体中文 (Simplified Chinese), English, 日本語 (Japanese) |
+| **Interface languages** | 简体中文 (Simplified Chinese), English, 日本語 (Japanese)<br>**Note: In-app language switching is not yet available in current public releases.** For `15.8`, English users can download the standalone `MeowPower-15.8-en.apk` from [Releases](https://github.com/Xposed-Modules-Repo/io.github.yuhj319.meowpower/releases/tag/1000008-15.8). |
 | **Root access** | Required for live charging monitoring, persistent changes, and the in-app "Restart Scope" button |
 
 ---
@@ -97,7 +97,7 @@ Go to **Features → System service components** to adjust the following options
 
 ### Settings and Configuration Management
 
-- **Language**: Supports Simplified Chinese, English, and Japanese. Choose a language manually or follow the system. If none of the languages in your system's language list has a translation, English is used.
+- **Language**: Supports Simplified Chinese, English, and Japanese. Choose a language manually or follow the system. If none of the languages in your system's language list has a translation, English is used. **Note: In-app language switching is not yet available in current public releases.** For `15.8`, English users can download the standalone `MeowPower-15.8-en.apk` from [Releases](https://github.com/Xposed-Modules-Repo/io.github.yuhj319.meowpower/releases/tag/1000008-15.8).
 - **Configuration backup and restore**: Export your switch settings as JSON or import them from a file to restore your settings after reinstalling or switching devices.
 - **Debug logs**: Record details of intercepted hook calls. Search the LSPosed logs for `MeowPower` to view them.
 - **Persistence**: Write supported options to system properties and Android Settings. The original values are backed up before changes are applied.
@@ -114,7 +114,7 @@ Go to **Features → System service components** to adjust the following options
    - Security service (`com.miui.securitycenter`)
    - System service components (`com.miui.securityadd`)
 3. Restart the target processes or reboot your phone. You can also use the **Restart Scope** button in the app.
-4. Open the module and confirm on the home page that LSPosed is connected. Then go to **Features** and adjust the switches as needed. On first launch, you can also change the language on the support page.
+4. Open the module and confirm on the home page that LSPosed is connected. Then go to **Features** and adjust the switches as needed. On first launch, you can also change the language on the support page. **Note: In-app language switching is not yet available in current public releases.** For `15.8`, English users can download the standalone `MeowPower-15.8-en.apk` from [Releases](https://github.com/Xposed-Modules-Repo/io.github.yuhj319.meowpower/releases/tag/1000008-15.8).
 
 > [!NOTE]
 > Live charging monitoring, persistence, and the in-app **Restart Scope** button require root access.
