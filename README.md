@@ -1,3 +1,4 @@
+#喵力全开 — 小米澎湃 HyperOS 红米 Redmi 安全中心优化 LSPosed 模块 MeowPower 兼容西米露 充电上限/旁路充电/温控/游戏工具箱/防杀后台/去广告
 <div align="center">
   <h1>喵力全开 (MeowPower)</h1>
   <p><strong>小米 / Redmi 澎湃 HyperOS &amp; MIUI 安全中心优化 LSPosed 模块（兼容西米露）</strong></p>
